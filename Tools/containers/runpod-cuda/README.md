@@ -6,20 +6,25 @@ directories.
 
 ## Build
 
-Run from the repository root:
+Build on the owner's `donnager` Debian WSL2 host with the local RTX 5090.
+Use cloud GPU nodes only for simulation runs after the owner explicitly
+authorizes them. From the WarpX repository root, build a Linux amd64 image:
 
 ```bash
-docker build -f Tools/containers/runpod-cuda/Dockerfile -t warpx-cuda-runpod .
+docker buildx build --platform linux/amd64 \
+    -f Tools/containers/runpod-cuda/Dockerfile \
+    -t warpx-cuda-runpod:local --load .
 ```
 
 Useful build arguments:
 
 ```bash
-docker build -f Tools/containers/runpod-cuda/Dockerfile \
+docker buildx build --platform linux/amd64 \
+    -f Tools/containers/runpod-cuda/Dockerfile \
     --build-arg NJOBS=16 \
     --build-arg AMREX_CUDA_ARCH="7.5;8.0;8.6;8.9;9.0;12.0+PTX" \
     --build-arg CMAKE_CUDA_ARCHITECTURES="75-real;80-real;86-real;89-real;90-real;120-real;120-virtual" \
-    -t warpx-cuda-runpod .
+    -t warpx-cuda-runpod:local --load .
 ```
 
 The default CUDA architectures cover common RunPod GPUs such as T4, A40, A100,
