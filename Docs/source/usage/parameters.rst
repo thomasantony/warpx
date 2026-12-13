@@ -4872,6 +4872,24 @@ This shifts analysis from post-processing to runtime calculation of reduction op
         The output columns are the flux for each dimension on the lower boundaries, then the higher boundaries,
         then the integrated energy loss for each dimension on the the lower and higher boundaries.
 
+    * ``AntennaForce``
+        Integrates the force and torque density :math:`\boldsymbol{J}_{\rm ext} \times \boldsymbol{B}`
+        and :math:`\boldsymbol{r} \times (\boldsymbol{J}_{\rm ext} \times \boldsymbol{B})` for an
+        imposed grid current. The output columns are :math:`F_x`, :math:`F_y`, :math:`F_z`,
+        :math:`T_x`, :math:`T_y`, and :math:`T_z`, in newtons and newton metres.
+
+        This diagnostic currently requires 3D Cartesian staggered Yee FDTD and a single AMR level.
+        Solver-staggered currents and magnetic fields are spatially interpolated to cell centers
+        before integration. Each row is timestamped at the external-current evaluation time,
+        :math:`t_{n+1/2}`.
+        The magnetic field includes the source's self-field. For plasma-only reaction force, subtract
+        an otherwise matched vacuum run in analysis. The output is the total imposed-source result;
+        source loops are not separated. The input name is set in the usual way, for example::
+
+            warpx.reduced_diags_names = antenna_force
+            antenna_force.type = AntennaForce
+            antenna_force.intervals = 1
+
     * ``FieldProbe``
         This type computes the value of each component of the electric and magnetic fields
         and of the Poynting vector (a measure of electromagnetic flux) at points in the domain.

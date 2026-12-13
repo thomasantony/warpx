@@ -17,13 +17,16 @@ Useful build arguments:
 ```bash
 docker build -f Tools/containers/runpod-cuda/Dockerfile \
     --build-arg NJOBS=16 \
-    --build-arg AMREX_CUDA_ARCH="8.0;8.6;8.9+PTX" \
-    --build-arg CMAKE_CUDA_ARCHITECTURES="75;80;86;89;90" \
+    --build-arg AMREX_CUDA_ARCH="7.5;8.0;8.6;8.9;9.0;12.0+PTX" \
+    --build-arg CMAKE_CUDA_ARCHITECTURES="75-real;80-real;86-real;89-real;90-real;120-real;120-virtual" \
     -t warpx-cuda-runpod .
 ```
 
 The default CUDA architectures cover common RunPod GPUs such as T4, A40, A100,
-RTX 4090/L40, and H100. Narrowing the list makes the binaries smaller.
+RTX 4090/L40, H100, and RTX 5090 (Blackwell, compute capability 12.0). The
+`120-real` target emits native SM 120 code and `120-virtual` keeps PTX for
+forward-compatible JIT compilation. Narrowing the list makes binaries smaller
+and the build faster.
 
 ## Run
 
