@@ -10,8 +10,8 @@ ARG CUDA_IMAGE_TAG=12.8.1
 
 FROM nvidia/cuda:${CUDA_IMAGE_TAG}-devel-ubuntu22.04 AS build
 
-ARG AMREX_CUDA_ARCH="7.5;8.0;8.6;8.9;9.0;12.0+PTX"
-ARG CMAKE_CUDA_ARCHITECTURES="75-real;80-real;86-real;89-real;90-real;120-real;120-virtual"
+ARG AMREX_CUDA_ARCH="7.5;8.0;8.6;8.9;9.0"
+ARG CMAKE_CUDA_ARCHITECTURES="75-real;80-real;86-real;89-real;90-real;90-virtual"
 ARG NJOBS
 ARG WARPX_DIMS="1;2;3;RZ;RCYLINDER;RSPHERE"
 
@@ -68,7 +68,8 @@ RUN git clone --depth 1 https://github.com/icl-utk-edu/blaspp.git /tmp/blaspp &&
 WORKDIR /src/warpx
 COPY . /src/warpx
 
-RUN cmake \
+RUN --mount=type=cache,target=/tmp/warpx-build \
+    cmake \
         -S /src/warpx \
         -B /tmp/warpx-build \
         -DBUILD_SHARED_LIBS=ON \
@@ -96,7 +97,7 @@ RUN cmake \
     done && \
     rm -rf /tmp/warpx-build /opt/warpx/lib/*.a
 
-RUN test -x /opt/warpx/bin/warpx.rz
+RUN test -x /opt/warpx/bin/warpx.3d
 
 FROM ghcr.io/astral-sh/uv:0.7.13 AS uv
 
