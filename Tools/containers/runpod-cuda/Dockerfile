@@ -95,7 +95,7 @@ RUN --mount=type=cache,target=/tmp/warpx-build \
             ln -sf "${target}" "/opt/warpx/bin/warpx.${geom}"; \
         fi; \
     done && \
-    rm -rf /tmp/warpx-build /opt/warpx/lib/*.a
+    rm -f /opt/warpx/lib/*.a
 
 RUN test -x /opt/warpx/bin/warpx.3d
 
